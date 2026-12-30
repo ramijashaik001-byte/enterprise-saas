@@ -1,3 +1,5 @@
+"""Service layer for benefits domain operations."""
+
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 from typing import List, Optional
@@ -6098,3 +6100,6 @@ class BenefitPlanService:
         return 'wellness-api-v1'
 
 # PR trigger comment for benefits
+
+DEFAULT_BENEFITS_PAGE_SIZE = 100
+MAX_BENEFITS_PAGE_SIZE = 1000

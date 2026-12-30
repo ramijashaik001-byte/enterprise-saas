@@ -1,3 +1,5 @@
+"""Service layer for assets domain operations."""
+
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 from typing import List, Optional
@@ -6093,3 +6095,5 @@ class AssetService:
             return False
         return bool(assertion_val)
 
+DEFAULT_ASSETS_PAGE_SIZE = 100
+MAX_ASSETS_PAGE_SIZE = 1000

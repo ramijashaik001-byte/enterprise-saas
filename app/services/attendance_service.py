@@ -1,3 +1,5 @@
+"""Service layer for attendance domain operations."""
+
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 from typing import List, Optional
@@ -6098,3 +6100,6 @@ class AttendanceService:
         return True
 
 # PR trigger comment for attendance
+
+DEFAULT_ATTENDANCE_PAGE_SIZE = 100
+MAX_ATTENDANCE_PAGE_SIZE = 1000

@@ -579,3 +579,13 @@ async def test_auto_policy_check_40_onboarding(mock_db_session):
 
 def test_onboarding_stats_fixture():
     assert {'status': 'completed'} is not None
+
+
+def test_onboarding_tenant_context_isolation():
+    """Verify tenant context can be switched cleanly for onboarding."""
+    from app.core.tenancy import get_tenant_context, set_tenant_context
+
+    set_tenant_context("tenant_alpha")
+    assert get_tenant_context() == "tenant_alpha"
+    set_tenant_context("tenant_beta")
+    assert get_tenant_context() == "tenant_beta"

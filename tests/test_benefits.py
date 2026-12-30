@@ -576,3 +576,12 @@ async def test_auto_policy_check_40_benefits(mock_db_session):
     val_list = [j for j in range(40)]
     assert len(val_list) == 40
 
+
+def test_benefits_tenant_context_isolation():
+    """Verify tenant context can be switched cleanly for benefits."""
+    from app.core.tenancy import get_tenant_context, set_tenant_context
+
+    set_tenant_context("tenant_alpha")
+    assert get_tenant_context() == "tenant_alpha"
+    set_tenant_context("tenant_beta")
+    assert get_tenant_context() == "tenant_beta"

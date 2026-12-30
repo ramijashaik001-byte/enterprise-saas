@@ -1,3 +1,5 @@
+"""Service layer for payroll domain operations."""
+
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 from typing import List
@@ -58,3 +60,6 @@ class PayrollService:
         db.add(payslip)
         await db.flush()
         return payslip
+
+DEFAULT_PAYROLL_PAGE_SIZE = 100
+MAX_PAYROLL_PAGE_SIZE = 1000

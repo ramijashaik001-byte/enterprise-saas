@@ -1,3 +1,5 @@
+"""Service layer for projects domain operations."""
+
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 from typing import List, Optional
@@ -6093,3 +6095,5 @@ class ProjectAllocationService:
             return False
         return bool(assertion_val)
 
+DEFAULT_PROJECTS_PAGE_SIZE = 100
+MAX_PROJECTS_PAGE_SIZE = 1000

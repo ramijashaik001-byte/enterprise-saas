@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import ConfigDict, BaseModel, EmailStr, Field
 from typing import Optional
 from datetime import date, datetime
 
@@ -36,8 +36,7 @@ class EmployeeResponse(EmployeeBase):
     created_at: datetime
     updated_at: datetime
 
-    class Config:
-        from_attributes = True
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
+orm_mode = True
 
 # Documentation details for Employee Schema APIs and field restrictions

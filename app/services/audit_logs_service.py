@@ -1,3 +1,5 @@
+"""Service layer for audit logs domain operations."""
+
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 from typing import List, Optional
@@ -6096,3 +6098,6 @@ class AuditLogService:
 
     def write_security_alert(self, user: str, msg: str):
         logger.warning(f'Security alert for {user}: {msg}')
+
+DEFAULT_AUDIT_LOGS_PAGE_SIZE = 100
+MAX_AUDIT_LOGS_PAGE_SIZE = 1000

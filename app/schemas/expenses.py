@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import ConfigDict, BaseModel, Field
 from typing import Optional, List
 from datetime import date, datetime
 
@@ -33,9 +33,8 @@ class ExpenseClaimResponse(ExpenseClaimBase):
     created_at: datetime
     updated_at: datetime
 
-    class Config:
-        from_attributes = True
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
+orm_mode = True
 
 class ExpenseClaimPolicyConfig_1(BaseModel):
     policy_id: int

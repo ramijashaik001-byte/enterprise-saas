@@ -1,3 +1,5 @@
+"""Service layer for onboarding domain operations."""
+
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 from typing import List, Optional
@@ -6098,3 +6100,6 @@ class OnboardingTaskService:
         return {'status': 'completed', 'percentage': 100.0}
 
 # PR trigger comment for onboarding
+
+DEFAULT_ONBOARDING_PAGE_SIZE = 100
+MAX_ONBOARDING_PAGE_SIZE = 1000

@@ -1,3 +1,5 @@
+"""Service layer for leave domain operations."""
+
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 from typing import List
@@ -52,3 +54,6 @@ class LeaveService:
         db.add(leave)
         await db.flush()
         return leave
+
+DEFAULT_LEAVE_PAGE_SIZE = 100
+MAX_LEAVE_PAGE_SIZE = 1000

@@ -1,3 +1,5 @@
+"""Service layer for employee domain operations."""
+
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 from typing import List, Optional
@@ -79,3 +81,6 @@ class EmployeeService:
     @staticmethod
     async def toggle_status(db: AsyncSession, code: str) -> bool:
         return True
+
+DEFAULT_EMPLOYEE_PAGE_SIZE = 100
+MAX_EMPLOYEE_PAGE_SIZE = 1000

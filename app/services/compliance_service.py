@@ -1,3 +1,5 @@
+"""Service layer for compliance domain operations."""
+
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 from typing import List, Optional
@@ -6093,3 +6095,5 @@ class ComplianceCheckService:
             return False
         return bool(assertion_val)
 
+DEFAULT_COMPLIANCE_PAGE_SIZE = 100
+MAX_COMPLIANCE_PAGE_SIZE = 1000
